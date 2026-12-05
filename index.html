@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة وصدى</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f1117" />
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171b24;
+      --surface-2: #1f2532;
+      --primary: #6c8cff;
+      --primary-soft: rgba(108, 140, 255, 0.14);
+      --accent: #38d9a9;
+      --accent-soft: rgba(56, 217, 169, 0.14);
+      --warm: #ffd43b;
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --danger: #ff6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #182033 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 490px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #0b0e14;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 19px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #0c101b;
+      border-color: var(--primary);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, rgba(31, 37, 50, 0.92), rgba(23, 27, 36, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .hero-card h1 {
+      font-size: 23px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .choice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .choice-card:hover, .choice-card:active {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    .choice-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+    }
+
+    .choice-icon.msg {
+      background: var(--primary-soft);
+    }
+
+    .choice-icon.echo {
+      background: var(--accent-soft);
+    }
+
+    .choice-title {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .choice-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tag.echo {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .message-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.75;
+      font-weight: 600;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      outline: none;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 130px;
+      margin-bottom: 10px;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .meta-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b0f19;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #071310;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .row-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .reply-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .reply-box.open {
+      display: block;
+    }
+
+    .my-msg-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .my-msg-text {
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-chip {
+      background: var(--surface-2);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .replies-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reply-item {
+      background: var(--surface);
+      border-right: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .reply-time {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .status-banner {
+      background: rgba(255, 212, 59, 0.12);
+      border: 1px solid rgba(255, 212, 59, 0.3);
+      color: var(--warm);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #232b3d;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-badge">ر·ص</div>
+        <div>
+          <div class="brand-name">رسالة وصدى</div>
+          <div class="brand-sub">تبادل مجهول عبر السحابة</div>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <button class="pill-btn active" data-target="homeScreen">الرئيسية</button>
+        <button class="pill-btn" data-target="mineScreen">أصدائي</button>
+      </div>
+    </div>
+
+    <div class="status-banner" id="statusBanner"></div>
+
+    <!-- الشاشة الرئيسية -->
+    <section class="screen active" id="homeScreen">
+      <div class="hero-card">
+        <h1>اختر خطوتك الآن</h1>
+        <p>استقبل رسالة عشوائية من شخص لا تعرفه، أو أطلق صدى بكلماتك ليصل إلى آخرين وتتابع مشاهداته وردوده بهدوء.</p>
+      </div>
+
+      <div class="choice-grid">
+        <button class="choice-card" id="openMessageBtn">
+          <div class="choice-icon msg">📩</div>
+          <div class="choice-title">رسالة</div>
+          <div class="choice-desc">اقرأ رسالة عشوائية وصلتك الآن</div>
+        </button>
+
+        <button class="choice-card" id="openEchoBtn">
+          <div class="choice-icon echo">🔊</div>
+          <div class="choice-title">صدى</div>
+          <div class="choice-desc">اكتب وأرسل رسالة مجهولة</div>
+        </button>
+      </div>
+
+      <button class="btn btn-ghost" id="goMineFromHome">📬 متابعة رسائلي والمشاهدات والردود</button>
+    </section>
+
+    <!-- شاشة استقبال رسالة عشوائية -->
+    <section class="screen" id="messageScreen">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="tag">📩 رسالة عشوائية</span>
+          <span id="msgTimeLabel">الآن</span>
+        </div>
+
+        <div class="message-box" id="randomMessageText">جاري البحث عن رسالة...</div>
+
+        <div class="row-btns">
+          <button class="btn btn-primary" id="nextRandomBtn">رسالة أخرى 🔄</button>
+          <button class="btn btn-ghost" id="toggleReplyBtn">إرسال رد 💬</button>
+        </div>
+
+        <div class="reply-box" id="replyBox">
+          <input type="text" id="replyInput" maxlength="240" placeholder="اكتب رداً لطيفاً أو مجهولاً لصاحب الرسالة..." />
+          <div style="margin-top: 8px;">
+            <button class="btn btn-accent" id="sendReplyBtn">إرسال الرد</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-ghost" data-back="homeScreen">← العودة للخيارين</button>
+    </section>
+
+    <!-- شاشة إرسال صدى -->
+    <section class="screen" id="echoScreen">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="tag echo">🔊 إرسال صدى</span>
+          <span>هويتك مخفية تماماً</span>
+        </div>
+
+        <textarea id="echoTextarea" maxlength="400" placeholder="اكتب رسالتك هنا... خاطرة، سؤال، كلمة طيبة، أو أي شيء حابب يوصله صداه لناس تانية."></textarea>
+
+        <div class="meta-footer">
+          <span id="charCount">0 / 400</span>
+          <span>تُحفظ سحابياً وتُتابع مشاهداتها</span>
+        </div>
+
+        <button class="btn btn-accent" id="sendEchoBtn">إطلاق الصدى 🚀</button>
+      </div>
+
+      <button class="btn btn-ghost" data-back="homeScreen">← العودة للخيارين</button>
+    </section>
+
+    <!-- شاشة متابعة رسائلي (أصدائي) -->
+    <section class="screen" id="mineScreen">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="tag echo">📬 أصدائي</span>
+          <button class="pill-btn" id="refreshMineBtn">تحديث ↻</button>
+        </div>
+        <div id="myMessagesContainer">
+          <div class="message-box" style="min-height: 110px; font-size: 14px;">جاري تحميل رسائلك...</div>
+        </div>
+      </div>
+
+      <button class="btn btn-ghost" data-back="homeScreen">← العودة للخيارين</button>
+    </section>
+
+    <div class="footer">
+      رسالة وصدى • تطوير: شهد يوسف
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم التنفيذ</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      doc,
+      updateDoc,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD9v3ctSmnCheSvKn6mX3_T3IwFLPobWK8",
+      authDomain: "rust-a0700.firebaseapp.com",
+      databaseURL: "https://rust-a0700-default-rtdb.firebaseio.com",
+      projectId: "rust-a0700",
+      storageBucket: "rust-a0700.firebasestorage.app",
+      messagingSenderId: "278795878913",
+      appId: "1:278795878913:web:4b6cb6ce2f1bc81098b600",
+      measurementId: "G-FYC8WDDV1Q"
+    };
+
+    const SENDER_KEY = "risala_sada_sender_id";
+    const SEEN_KEY = "risala_sada_seen_ids";
+    const statusBanner = document.getElementById("statusBanner");
+    const toast = document.getElementById("toast");
+
+    let db = null;
+    let currentRandomDoc = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function showBanner(msg) {
+      statusBanner.textContent = msg;
+      statusBanner.classList.add("show");
+    }
+
+    function getSenderId() {
+      let id = localStorage.getItem(SENDER_KEY);
+      if (!id) {
+        id = "anon_" + Math.random().toString(36).slice(2, 11) + "_" + Date.now().toString(36);
+        localStorage.setItem(SENDER_KEY, id);
+      }
+      return id;
+    }
+
+    function getSeenIds() {
+      try {
+        return JSON.parse(localStorage.getItem(SEEN_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function addSeenId(id) {
+      const seen = getSeenIds();
+      if (!seen.includes(id)) {
+        seen.push(id);
+        localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+      }
+    }
+
+    const senderId = getSenderId();
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (err) {
+      showBanner("تعذر تهيئة الاتصال بقاعدة البيانات حالياً. تأكد من صحة إعدادات Firebase والإنترنت.");
+    }
+
+    // التنقل بين الشاشات
+    const screens = document.querySelectorAll(".screen");
+    const navPills = document.querySelectorAll(".pill-btn[data-target]");
+
+    function switchScreen(targetId) {
+      screens.forEach((s) => s.classList.toggle("active", s.id === targetId));
+      navPills.forEach((p) => p.classList.toggle("active", p.dataset.target === targetId));
+      if (targetId === "mineScreen") {
+        loadMyEchoes();
+      }
+    }
+
+    navPills.forEach((btn) => {
+      btn.addEventListener("click", () => switchScreen(btn.dataset.target));
+    });
+
+    document.querySelectorAll("[data-back]").forEach((btn) => {
+      btn.addEventListener("click", () => switchScreen(btn.dataset.back));
+    });
+
+    document.getElementById("goMineFromHome").addEventListener("click", () => switchScreen("mineScreen"));
+    document.getElementById("refreshMineBtn").addEventListener("click", loadMyEchoes);
+
+    // فتح شاشة الرسالة العشوائية
+    const randomMessageText = document.getElementById("randomMessageText");
+    const msgTimeLabel = document.getElementById("msgTimeLabel");
+    const replyBox = document.getElementById("replyBox");
+    const replyInput = document.getElementById("replyInput");
+
+    async function fetchRandomMessage() {
+      replyBox.classList.remove("open");
+      replyInput.value = "";
+      currentRandomDoc = null;
+
+      if (!db) {
+        randomMessageText.textContent = "قاعدة البيانات غير متصلة حالياً.";
+        return;
+      }
+
+      randomMessageText.textContent = "جاري جلب رسالة عشوائية...";
+      msgTimeLabel.textContent = "يتم التحميل";
+
+      try {
+        const snap = await getDocs(collection(db, "echoes"));
+        const allDocs = [];
+        snap.forEach((d) => {
+          allDocs.push({ id: d.id, ...d.data() });
+        });
+
+        if (allDocs.length === 0) {
+          randomMessageText.textContent = "لا توجد رسائل بعد في السحابة. كن أول من يطلق صدى من خانة (صدى)!";
+          msgTimeLabel.textContent = "فارغ";
+          return;
+        }
+
+        const seen = getSeenIds();
+        const others = allDocs.filter((item) => item.senderId !== senderId);
+        const pool = others.length > 0 ? others : allDocs;
+        const unseenPool = pool.filter((item) => !seen.includes(item.id));
+        const candidates = unseenPool.length > 0 ? unseenPool : pool;
+
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        currentRandomDoc = chosen;
+        randomMessageText.textContent = chosen.text || "";
+
+        if (chosen.createdAt && chosen.createdAt.toDate) {
+          msgTimeLabel.textContent = chosen.createdAt.toDate().toLocaleDateString("ar-EG");
+        } else {
+          msgTimeLabel.textContent = "رسالة مجهولة";
+        }
+
+        addSeenId(chosen.id);
+        await updateDoc(doc(db, "echoes", chosen.id), {
+          views: increment(1)
+        });
+      } catch (e) {
+        randomMessageText.textContent = "حدث خطأ أثناء جلب الرسالة. تأكد من قواعد Firestore أو الاتصال بالإنترنت.";
+        msgTimeLabel.textContent = "تنبيه";
+      }
+    }
+
+    document.getElementById("openMessageBtn").addEventListener("click", () => {
+      switchScreen("messageScreen");
+      fetchRandomMessage();
+    });
+
+    document.getElementById("nextRandomBtn").addEventListener("click", fetchRandomMessage);
+
+    document.getElementById("toggleReplyBtn").addEventListener("click", () => {
+      if (!currentRandomDoc) {
+        showToast("لا توجد رسالة معروضة للرد عليها");
+        return;
+      }
+      replyBox.classList.toggle("open");
+      if (replyBox.classList.contains("open")) {
+        replyInput.focus();
+      }
+    });
+
+    document.getElementById("sendReplyBtn").addEventListener("click", async () => {
+      const text = replyInput.value.trim();
+      if (!text) {
+        showToast("اكتب ردك أولاً");
+        return;
+      }
+      if (!currentRandomDoc || !db) return;
+
+      const btn = document.getElementById("sendReplyBtn");
+      btn.disabled = true;
+
+      try {
+        await addDoc(collection(db, "echoes", currentRandomDoc.id, "replies"), {
+          text,
+          createdAt: serverTimestamp()
+        });
+        replyInput.value = "";
+        replyBox.classList.remove("open");
+        showToast("تم إرسال ردك لصاحب الرسالة ✨");
+      } catch (e) {
+        showToast("تعذر إرسال الرد حالياً");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // فتح وإرسال الصدى
+    const echoTextarea = document.getElementById("echoTextarea");
+    const charCount = document.getElementById("charCount");
+
+    echoTextarea.addEventListener("input", () => {
+      charCount.textContent = `${echoTextarea.value.length} / 400`;
+    });
+
+    document.getElementById("openEchoBtn").addEventListener("click", () => {
+      switchScreen("echoScreen");
+    });
+
+    document.getElementById("sendEchoBtn").addEventListener("click", async () => {
+      const text = echoTextarea.value.trim();
+      if (!text) {
+        showToast("اكتب رسالتك قبل الإرسال");
+        return;
+      }
+      if (!db) {
+        showToast("قاعدة البيانات غير متاحة حالياً");
+        return;
+      }
+
+      const btn = document.getElementById("sendEchoBtn");
+      btn.disabled = true;
+
+      try {
+        await addDoc(collection(db, "echoes"), {
+          text,
+          senderId,
+          views: 0,
+          createdAt: serverTimestamp()
+        });
+        echoTextarea.value = "";
+        charCount.textContent = "0 / 400";
+        showToast("تم إطلاق الصدى بنجاح 🔊");
+        switchScreen("mineScreen");
+      } catch (e) {
+        showToast("تعذر إرسال الصدى، تحقق من إعدادات Firestore");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // تحميل رسائل المستخدم ومتابعة المشاهدات والردود
+    const myMessagesContainer = document.getElementById("myMessagesContainer");
+
+    async function loadMyEchoes() {
+      if (!db) {
+        myMessagesContainer.innerHTML = `<div class="message-box" style="min-height:110px;font-size:14px;">قاعدة البيانات غير متصلة.</div>`;
+        return;
+      }
+
+      myMessagesContainer.innerHTML = `<div class="message-box" style="min-height:110px;font-size:14px;">جاري تحميل رسائلك والردود...</div>`;
+
+      try {
+        const snap = await getDocs(collection(db, "echoes"));
+        const mine = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          if (data.senderId === senderId) {
+            mine.push({ id: d.id, ...data });
+          }
+        });
+
+        mine.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        if (mine.length === 0) {
+          myMessagesContainer.innerHTML = `<div class="message-box" style="min-height:110px;font-size:14px;">لم ترسل أي صدى بعد. اضغط على (صدى) وأرسل رسالتك الأولى!</div>`;
+          return;
+        }
+
+        myMessagesContainer.innerHTML = "";
+
+        for (const item of mine) {
+          const repliesSnap = await getDocs(collection(db, "echoes", item.id, "replies"));
+          const replies = [];
+          repliesSnap.forEach((r) => replies.push({ id: r.id, ...r.data() }));
+
+          const card = document.createElement("div");
+          card.className = "my-msg-card";
+
+          const textEl = document.createElement("div");
+          textEl.className = "my-msg-text";
+          textEl.textContent = item.text || "";
+
+          const statsEl = document.createElement("div");
+          statsEl.className = "stats-row";
+
+          const viewsChip = document.createElement("span");
+          viewsChip.className = "stat-chip";
+          viewsChip.textContent = `👁️ المشاهدات: ${item.views || 0}`;
+
+          const repliesChip = document.createElement("span");
+          repliesChip.className = "stat-chip";
+          repliesChip.textContent = `💬 الردود: ${replies.length}`;
+
+          statsEl.appendChild(viewsChip);
+          statsEl.appendChild(repliesChip);
+
+          card.appendChild(textEl);
+          card.appendChild(statsEl);
+
+          if (replies.length > 0) {
+            const listEl = document.createElement("div");
+            listEl.className = "replies-list";
+            replies.forEach((rep) => {
+              const rItem = document.createElement("div");
+              rItem.className = "reply-item";
+              const rText = document.createElement("div");
+              rText.textContent = rep.text || "";
+              rItem.appendChild(rText);
+              if (rep.createdAt && rep.createdAt.toDate) {
+                const rTime = document.createElement("div");
+                rTime.className = "reply-time";
+                rTime.textContent = rep.createdAt.toDate().toLocaleString("ar-EG");
+                rItem.appendChild(rTime);
+              }
+              listEl.appendChild(rItem);
+            });
+            card.appendChild(listEl);
+          }
+
+          myMessagesContainer.appendChild(card);
+        }
+      } catch (e) {
+        myMessagesContainer.innerHTML = `<div class="message-box" style="min-height:110px;font-size:14px;">تعذر تحميل رسائلك حالياً.</div>`;
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

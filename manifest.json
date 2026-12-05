@@ -1,0 +1,11 @@
+{
+  "name": "رسالة وصدى",
+  "short_name": "رسالة وصدى",
+  "description": "تطبيق تبادل رسائل مجهولة عبر السحابة مع متابعة المشاهدات والردود. تطوير: شهد يوسف.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117",
+  "lang": "ar",
+  "dir": "rtl"
+}
